@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Find a Film</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+
+            <a href="#" class="logo">Find<span>A</span>Film<span>.</span></a>
+
+            <ul class="nav-links">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#discover">Discover</a></li>
+                <li><a href="#watchlist">My Watchlist</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="hero-tag">YOUR PERSONAL MOVIE GUIDE</p>
+
+                <h1>
+                    Find your next
+                    <span>favourite film.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Explore movies, discover hidden gems
+                    and find something worth watching.
+                </p>
+
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Search for movies...">
+                    <button id="search-button">Search</button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="movie-section" id="search-results-section">
+
+            <div class="section-heading">
+                <h2>Search Results</h2>
+                <p>Movies matching your search</p>
+            </div>
+
+            <div class="movie-grid" id="search-results"></div>
+
+        </section>
+
+        <section class="movie-section" id="discover">
+
+            <div class="discover-card">
+
+                <div class="section-heading">
+                    <h2>Discover Movies</h2>
+                    <p>Find movies based on your preferences</p>
+                </div>
+
+                <div class="filter-controls">
+
+                    <div class="filter-group">
+                        <label for="genre-filter">Genre</label>
+                        <select id="genre-filter">
+                            <option value="">All Genres</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="year-filter">Release Year</label>
+                        <select id="year-filter">
+                            <option value="">All Years</option>
+                        </select>
+                    </div>
+
+                    <button id="apply-filters">Apply Filters</button>
+                    <button id="reset-filters">Reset Filters</button>
+                </div>
+
+                <div class="movie-grid" id="filtered-movies">
+                    <p>Choose your filters and click Apply Filters.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="movie-section" id="trending">
+
+            <div class="section-heading">
+                <h2>Trending Movies</h2>
+                <p>What everyone is watching</p>
+            </div>
+
+            <div class="movie-grid" id="trending-movies"></div>
+
+        </section>
+
+        <section class="movie-section" id="popular">
+
+            <div class="section-heading">
+                <h2>Popular Movies</h2>
+                <p>Popular picks worth exploring</p>
+            </div>
+
+            <div class="movie-grid" id="popular-movies"></div>
+
+        </section>
+
+        <section class="movie-section" id="watchlist">
+
+            <div class="section-heading">
+                <h2>My Watchlist</h2>
+                <p>Your personal collection</p>
+            </div>
+
+            <div class="movie-grid" id="watchlist-movies"></div>
+
+        </section>
+
+    </main>
+
+    <div class="details-modal" id="details-modal">
+
+        <div class="details-content">
+
+            <button class="close-button" id="close-details">&times;</button>
+
+            <div id="details-info"></div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Find a Film. Discover something amazing.</p>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/filters.js"></script>
+    <script src="js/details.js"></script>
+    <script src="js/watchlist.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

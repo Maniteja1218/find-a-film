@@ -1,0 +1,428 @@
+:root {
+    --background: #080B12;
+    --surface: #171D2B;
+    --accent: #00F5A0;
+    --accent-hover: #8AFFD1;
+    --text: #F5F7FA;
+    --muted: #AAB5C5;
+    --border: #293547;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+}
+
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background: linear-gradient(to bottom,
+            rgba(8, 11, 18, 0.65),
+            transparent);
+    border-bottom: none;
+}
+
+.logo {
+    font-family: 'Audiowide', sans-serif;
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-family: 'Outfit', sans-serif;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent-hover);
+}
+
+.nav-links a.active {
+    color: var(--accent);
+}
+
+.hero {
+    position: relative;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    padding: 145px 8% 80px;
+    background-color: var(--background);
+
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5),
+            rgba(0, 0, 0, 0.7)), url("../assets/images/find-a-film-hero-background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+    transform: translateY(-35px);
+}
+
+.hero-tag {
+    color: var(--accent);
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    text-shadow: 0 3px 20px rgba(0, 0, 0, 0.5);
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero-description {
+    color: #D5DCE7;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.search-box {
+    display: flex;
+    max-width: 520px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 16px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 15px;
+}
+
+.search-box input::placeholder {
+    color: var(--muted);
+}
+
+.search-box button {
+    padding: 0 25px;
+    border: none;
+    background-color: var(--accent);
+    color: #080B12;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.search-box button:hover {
+    background-color: var(--accent-hover);
+}
+
+#search-results-section {
+    display: none;
+}
+
+.movie-section {
+    padding: 45px 8%;
+}
+
+.section-heading {
+    margin-bottom: 28px;
+}
+
+.section-heading h2 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.discover-card {
+    width: 100%;
+    padding: 30px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.discover-card .section-heading {
+    margin-bottom: 25px;
+}
+
+.filter-controls {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    width: 100%;
+    padding: 0;
+    margin: 0 0 25px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+}
+
+.filter-group {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.filter-group label {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.filter-group select {
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    padding: 0 12px;
+    background-color: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.filter-group select:focus {
+    border-color: var(--accent);
+}
+
+.filter-group select option {
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+
+#apply-filters,
+#reset-filters {
+    height: 46px;
+    padding: 0 25px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+#apply-filters {
+    background-color: var(--accent-hover);
+    color: #080B12;
+}
+
+#apply-filters:hover {
+    background-color: var(--accent-hover);
+}
+
+#reset-filters {
+    background-color: var(--accent);
+    color: black;
+    border: 1px solid var(--border);
+}
+
+#reset-filters:hover {
+    background-color: var(--border);
+}
+
+#filtered-movies {
+    margin-top: 20px;
+}
+
+#filtered-movies>p {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+}
+
+.movie-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.movie-card:hover {
+    transform: translateY(-5px);
+}
+
+.movie-card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    display: block;
+    object-fit: cover;
+}
+
+.movie-card h3 {
+    padding: 12px;
+    font-size: 15px;
+}
+
+.watchlist-button {
+    display: block;
+    width: calc(100% - 24px);
+    margin: 0 12px 12px;
+    padding: 10px;
+    background-color: var(--accent);
+    color: #080B12;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.watchlist-button:hover {
+    background-color: var(--accent-hover);
+    box-shadow: 0 0 12px rgba(0, 245, 160, 0.25);
+}
+
+.details-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.85);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 30px;
+}
+
+.details-modal.show {
+    display: flex;
+}
+
+.details-content {
+    position: relative;
+    width: 800px;
+    max-width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 30px;
+}
+
+#details-info {
+    display: flex;
+    gap: 25px;
+}
+
+.details-poster {
+    width: 220px;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.details-text {
+    flex: 1;
+    padding: 10px 25px 10px 0;
+}
+
+.details-text h2 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.details-text p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.close-button {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    color: var(--muted);
+    background-color: var(--surface);
+    border-top: 1px solid var(--border);
+}
+
+#discover {
+    padding-bottom: 15px;
+}
+
+#trending {
+    padding-top: 25px;
+}
